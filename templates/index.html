@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperOps SiG | Synthetic Incident Generator</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0066cc;
+            --primary-dark: #0052a3;
+            --secondary: #00a86b;
+            --accent: #ff6b35;
+            --dark: #1a1f36;
+            --dark-light: #2d3748;
+            --light: #f8fafc;
+            --gray: #a0aec0;
+            --success: #00a86b;
+            --warning: #ed8936;
+            --error: #f56565;
+            --info: #4299e1;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, var(--dark) 0%, #0f1419 100%);
+            min-height: 100vh;
+            color: var(--light);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 0;
+            position: relative;
+        }
+        
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5em;
+            color: var(--primary);
+        }
+        
+        .header h1 {
+            font-size: 3em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, var(--light), var(--gray));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: rgba(26, 31, 54, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .card h2 {
+            color: var(--light);
+            margin-bottom: 25px;
+            font-size: 1.5em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .card h2 i {
+            color: var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--light);
+            font-size: 0.95em;
+        }
+        
+        input, select, button, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: rgba(45, 55, 72, 0.6);
+            color: var(--light);
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.2);
+        }
+        
+        input::placeholder, textarea::placeholder {
+            color: var(--gray);
+        }
+        
+        button {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        button:hover::before {
+            left: 100%;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 102, 204, 0.4);
+        }
+        
+        button:disabled {
+            background: var(--dark-light);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        button:disabled::before {
+            display: none;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .results {
+            background: rgba(45, 55, 72, 0.6);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .result-item {
+            background: rgba(26, 31, 54, 0.8);
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .scenario-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+        
+        .critical { background: var(--error); color: white; }
+        .high { background: var(--warning); color: white; }
+        .medium { background: var(--info); color: white; }
+        .low { background: var(--success); color: white; }
+        
+        .chart-container {
+            margin-top: 20px;
+            height: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .tab-container {
+            margin-top: 20px;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: var(--gray);
+        }
+        
+        .tab.active {
+            border-bottom-color: var(--primary);
+            color: var(--light);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 20px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            z-index: 1000;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            max-width: 400px;
+            transform: translateX(120%);
+            transition: transform 0.3s ease;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.success { background: var(--success); }
+        .notification.error { background: var(--error); }
+        .notification.info { background: var(--info); }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            background: rgba(45, 55, 72, 0.6);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9em;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .quick-actions button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px;
+        }
+        
+        .intensity-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .intensity-container input {
+            flex: 1;
+        }
+        
+        .intensity-value {
+            min-width: 30px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px 0;
+            color: var(--gray);
+            font-size: 0.9em;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(45, 55, 72, 0.6);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2.2em;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-robot logo-icon"></i>
+            </div>
+            <h1>SiG</h1>
+            <p>Synthetic Incident Generator - Enterprise-grade testing data for DevOps and SRE teams</p>
+        </div>
+        
+        <div class="grid">
+            <div class="card">
+                <h2><i class="fas fa-chart-line"></i> Generate Metrics</h2>
+                <div class="form-group">
+                    <label for="metricType">Metric Type</label>
+                    <select id="metricType">
+                        <option value="normal">Normal Operations</option>
+                        <option value="cpu_spike">CPU Spike</option>
+                        <option value="memory_leak">Memory Leak</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="metricDuration">Duration (hours)</label>
+                    <input type="number" id="metricDuration" value="24" min="1" max="168">
+                </div>
+                <button onclick="generateMetrics()" id="metricsBtn">
+                    <span class="btn-text">Generate Metrics</span>
+                </button>
+                <div id="metricResults" class="results" style="display: none;">
+                    <div id="metricChart" class="chart-container"></div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2><i class="fas fa-file-alt"></i> Generate Logs</h2>
+                <div class="form-group">
+                    <label for="logCount">Number of Logs</label>
+                    <input type="number" id="logCount" value="10" min="1" max="1000">
+                </div>
+                <div class="form-group">
+                    <label for="logSeverity">Severity Distribution</label>
+                    <select id="logSeverity">
+                        <option value="normal">Normal</option>
+                        <option value="warning">Warning-heavy</option>
+                        <option value="error">Error-heavy</option>
+                        <option value="critical">Critical Incident</option>
+                    </select>
+                </div>
+                <button onclick="generateLogs()" id="logsBtn">
+                    <span class="btn-text">Generate Logs</span>
+                </button>
+                <div id="logResults" class="results" style="display: none;"></div>
+            </div>
+            
+            <div class="card">
+                <h2><i class="fas fa-exclamation-triangle"></i> Incident Scenarios</h2>
+                <div class="form-group">
+                    <label for="scenarioType">Scenario Type</label>
+                    <select id="scenarioType">
+                        <option value="random">Random Scenario</option>
+                        <option value="cpu_spike">CPU Spike</option>
+                        <option value="memory_leak">Memory Leak</option>
+                        <option value="network_outage">Network Outage</option>
+                        <option value="security_breach">Security Breach</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="scenarioIntensity">Intensity (1-10)</label>
+                    <div class="intensity-container">
+                        <input type="range" id="scenarioIntensity" min="1" max="10" value="5">
+                        <span class="intensity-value" id="intensityValue">5</span>
+                    </div>
+                </div>
+                <button onclick="generateScenario()" id="scenarioBtn">
+                    <span class="btn-text">Generate Scenario</span>
+                </button>
+                <div id="scenarioResults" class="results" style="display: none;"></div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+            <div class="quick-actions">
+                <button onclick="generateQuickData('logs')">
+                    <i class="fas fa-file-alt"></i> Quick Logs (10)
+                </button>
+                <button onclick="generateQuickData('metrics')">
+                    <i class="fas fa-chart-line"></i> Quick Metrics
+                </button>
+                <button onclick="generateQuickData('scenario')">
+                    <i class="fas fa-exclamation-triangle"></i> Quick Scenario
+                </button>
+                <button onclick="exportAllData()" id="exportBtn">
+                    <i class="fas fa-download"></i> Export All Data
+                </button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><i class="fas fa-chart-bar"></i> System Statistics</h2>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalMetrics">0</div>
+                    <div class="stat-label">Metrics Generated</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalLogs">0</div>
+                    <div class="stat-label">Logs Generated</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalScenarios">0</div>
+                    <div class="stat-label">Scenarios Created</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="apiStatus">❓</div>
+                    <div class="stat-label">API Status</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2><i class="fas fa-chart-pie"></i> Data Visualization</h2>
+            <div class="tab-container">
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab('metricsTab')">Metrics</div>
+                    <div class="tab" onclick="switchTab('logsTab')">Logs</div>
+                    <div class="tab" onclick="switchTab('scenariosTab')">Scenarios</div>
+                    <div class="tab" onclick="switchTab('rawDataTab')">Raw Data</div>
+                </div>
+                
+                <div id="metricsTab" class="tab-content active">
+                    <div id="mainChart" class="chart-container"></div>
+                </div>
+                
+                <div id="logsTab" class="tab-content">
+                    <div id="logChart" class="chart-container"></div>
+                </div>
+                
+                <div id="scenariosTab" class="tab-content">
+                    <div id="scenarioChart" class="chart-container"></div>
+                </div>
+                
+                <div id="rawDataTab" class="tab-content">
+                    <div class="form-group">
+                        <label for="dataType">Data Type</label>
+                        <select id="dataType" onchange="updateRawDataPreview()">
+                            <option value="metrics">Metrics</option>
+                            <option value="logs">Logs</option>
+                            <option value="scenarios">Scenarios</option>
+                        </select>
+                    </div>
+                    <textarea id="rawDataPreview" rows="15" readonly placeholder="Generate some data first..."></textarea>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>SuperOps Synthetic Incident Generator v1.0 | Enterprise DevOps Testing Platform</p>
+        </div>
+    </div>
+
+    <script>
+        let currentData = {
+            metrics: [],
+            logs: [],
+            scenarios: []
+        };
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            
+            // Add icon based on type
+            let icon = 'info-circle';
+            if (type === 'success') icon = 'check-circle';
+            if (type === 'error') icon = 'exclamation-circle';
+            
+            notification.innerHTML = `
+                <i class="fas fa-${icon}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Trigger animation
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 10);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 4000);
+        }
+
+        // Loading state management
+        function setLoading(buttonId, isLoading) {
+            const button = document.getElementById(buttonId);
+            const btnText = button.querySelector('.btn-text');
+            
+            if (isLoading) {
+                button.disabled = true;
+                btnText.innerHTML = '<div class="loading"></div> Generating...';
+            } else {
+                button.disabled = false;
+                btnText.textContent = buttonId === 'metricsBtn' ? 'Generate Metrics' : 
+                                    buttonId === 'logsBtn' ? 'Generate Logs' : 
+                                    'Generate Scenario';
+            }
+        }
+
+        // Update statistics
+        function updateStats() {
+            document.getElementById('totalMetrics').textContent = currentData.metrics.length;
+            document.getElementById('totalLogs').textContent = currentData.logs.length;
+            document.getElementById('totalScenarios').textContent = currentData.scenarios.length;
+        }
+
+        // Update raw data preview
+        function updateRawDataPreview() {
+            const dataType = document.getElementById('dataType').value;
+            const preview = document.getElementById('rawDataPreview');
+            
+            if (currentData[dataType].length > 0) {
+                preview.value = JSON.stringify(currentData[dataType], null, 2);
+            } else {
+                preview.value = `No ${dataType} data available. Generate some ${dataType} first.`;
+            }
+        }
+
+        // API functions
+        async function generateMetrics() {
+            setLoading('metricsBtn', true);
+            try {
+                const type = document.getElementById('metricType').value;
+                const duration = document.getElementById('metricDuration').value;
+                
+                const response = await fetch('/api/generate/metrics', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ type, duration_hours: duration })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    currentData.metrics = data.data;
+                    displayMetricResults(data.data);
+                    updateStats();
+                    updateRawDataPreview();
+                    showNotification(`Generated ${data.data.length} metrics successfully!`, 'success');
+                } else {
+                    showNotification('Error generating metrics: ' + data.error, 'error');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showNotification('Failed to generate metrics. Check console for details.', 'error');
+            } finally {
+                setLoading('metricsBtn', false);
+            }
+        }
+        
+        async function generateLogs() {
+            setLoading('logsBtn', true);
+            try {
+                const count = document.getElementById('logCount').value;
+                const severity = document.getElementById('logSeverity').value;
+                
+                const response = await fetch('/api/generate/logs', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ count, severity })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    currentData.logs = data.data;
+                    displayLogResults(data.data);
+                    updateStats();
+                    updateRawDataPreview();
+                    showNotification(`Generated ${data.data.length} logs successfully!`, 'success');
+                } else {
+                    showNotification('Error generating logs: ' + data.error, 'error');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showNotification('Failed to generate logs. Check console for details.', 'error');
+            } finally {
+                setLoading('logsBtn', false);
+            }
+        }
+        
+        async function generateScenario() {
+            setLoading('scenarioBtn', true);
+            try {
+                const type = document.getElementById('scenarioType').value;
+                const intensity = document.getElementById('scenarioIntensity').value / 5;
+                
+                const response = await fetch('/api/generate/scenario', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ type: type === 'random' ? null : type, intensity })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    currentData.scenarios.push(data.scenario);
+                    displayScenarioResults(data.scenario, data.data);
+                    updateStats();
+                    updateRawDataPreview();
+                    showNotification(`Generated scenario "${data.scenario.name}" successfully!`, 'success');
+                } else {
+                    showNotification('Error generating scenario: ' + data.error, 'error');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showNotification('Failed to generate scenario. Check console for details.', 'error');
+            } finally {
+                setLoading('scenarioBtn', false);
+            }
+        }
+        
+        // Display functions
+        function displayMetricResults(metrics) {
+            const resultsDiv = document.getElementById('metricResults');
+            resultsDiv.style.display = 'block';
+            
+            if (metrics.length === 0) {
+                resultsDiv.innerHTML = '<div class="result-item">No metrics generated</div>';
+                return;
+            }
+            
+            // Group metrics by type
+            const metricGroups = {};
+            metrics.forEach(metric => {
+                if (!metricGroups[metric.metric]) {
+                    metricGroups[metric.metric] = [];
+                }
+                metricGroups[metric.metric].push(metric);
+            });
+            
+            const traceData = Object.keys(metricGroups).map(metricName => {
+                const group = metricGroups[metricName];
+                return {
+                    x: group.map(m => new Date(m.timestamp)),
+                    y: group.map(m => m.value),
+                    type: 'scatter',
+                    mode: 'lines',
+                    name: metricName,
+                    line: { shape: 'spline' }
+                };
+            });
+            
+            const layout = {
+                title: 'Generated Metrics Timeline',
+                xaxis: { title: 'Time' },
+                yaxis: { title: 'Value' },
+                hovermode: 'closest',
+                paper_bgcolor: 'rgba(0,0,0,0)',
+                plot_bgcolor: 'rgba(0,0,0,0)',
+                font: { color: '#f8fafc' },
+                titlefont: { color: '#f8fafc' }
+            };
+            
+            Plotly.newPlot('metricChart', traceData, layout);
+            
+            // Also update main chart
+            updateMainChart(metrics);
+        }
+        
+        function displayLogResults(logs) {
+            const resultsDiv = document.getElementById('logResults');
+            resultsDiv.style.display = 'block';
+            resultsDiv.innerHTML = '';
+            
+            if (logs.length === 0) {
+                resultsDiv.innerHTML = '<div class="result-item">No logs generated</div>';
+                return;
+            }
+            
+            // Count by severity
+            const severityCount = {
+                INFO: 0, WARN: 0, ERROR: 0, CRITICAL: 0, DEBUG: 0
+            };
+            
+            logs.slice(0, 10).forEach(log => {
+                severityCount[log.severity] = (severityCount[log.severity] || 0) + 1;
+                
+                const logElement = document.createElement('div');
+                logElement.className = 'result-item';
+                logElement.innerHTML = `
+                    <strong>[${log.severity}]</strong> ${log.service} - ${log.message}
+                    <br><small>${new Date(log.timestamp).toLocaleString()} | ${log.host}</small>
+                `;
+                resultsDiv.appendChild(logElement);
+            });
+            
+            if (logs.length > 10) {
+                const moreElement = document.createElement('div');
+                moreElement.style.textAlign = 'center';
+                moreElement.style.padding = '10px';
+                moreElement.innerHTML = `... and ${logs.length - 10} more logs`;
+                resultsDiv.appendChild(moreElement);
+            }
+            
+            // Update log chart
+            updateLogChart(severityCount);
+        }
+        
+        function displayScenarioResults(scenario, data) {
+            const resultsDiv = document.getElementById('scenarioResults');
+            resultsDiv.style.display = 'block';
+            
+            const severityClass = scenario.severity.toLowerCase();
+            
+            resultsDiv.innerHTML = `
+                <div class="result-item">
+                    <h3>${scenario.name} <span class="scenario-badge ${severityClass}">${scenario.severity}</span></h3>
+                    <p><strong>Description:</strong> ${scenario.description}</p>
+                    <p><strong>Root Cause:</strong> ${scenario.root_cause}</p>
+                    <p><strong>Affected Services:</strong> ${scenario.affected_services?.join(', ') || 'N/A'}</p>
+                    <p><strong>Events:</strong> ${scenario.events.length} events generated</p>
+                    <div style="margin-top: 10px;">
+                        <strong>Generated Data:</strong>
+                        <br>📊 ${data.metrics?.length || 0} metrics
+                        <br>📝 ${data.logs?.length || 0} logs  
+                        <br>🌐 ${data.network_flows?.length || 0} network flows
+                        <br>🎫 ${data.tickets?.length || 0} tickets
+                    </div>
+                </div>
+            `;
+            
+            // Update scenario chart
+            updateScenarioChart(currentData.scenarios);
+        }
+        
+        // Chart functions
+        function updateMainChart(metrics) {
+            if (metrics.length === 0) return;
+            
+            const trace = {
+                x: metrics.map(m => new Date(m.timestamp)),
+                y: metrics.map(m => m.value),
+                type: 'scatter',
+                mode: 'lines',
+                name: 'Metrics',
+                line: { color: '#0066cc' }
+            };
+            
+            const layout = {
+                title: 'All Metrics Overview',
+                xaxis: { title: 'Time' },
+                yaxis: { title: 'Value' },
+                paper_bgcolor: 'rgba(0,0,0,0)',
+                plot_bgcolor: 'rgba(0,0,0,0)',
+                font: { color: '#f8fafc' },
+                titlefont: { color: '#f8fafc' }
+            };
+            
+            Plotly.newPlot('mainChart', [trace], layout);
+        }
+        
+        function updateLogChart(severityCount) {
+            const trace = {
+                x: Object.keys(severityCount).filter(key => severityCount[key] > 0),
+                y: Object.keys(severityCount).filter(key => severityCount[key] > 0).map(key => severityCount[key]),
+                type: 'bar',
+                marker: {
+                    color: ['#00a86b', '#ecc94b', '#ed8936', '#f56565', '#a0aec0']
+                }
+            };
+            
+            const layout = {
+                title: 'Log Severity Distribution',
+                xaxis: { title: 'Severity' },
+                yaxis: { title: 'Count' },
+                paper_bgcolor: 'rgba(0,0,0,0)',
+                plot_bgcolor: 'rgba(0,0,0,0)',
+                font: { color: '#f8fafc' },
+                titlefont: { color: '#f8fafc' }
+            };
+            
+            Plotly.newPlot('logChart', [trace], layout);
+        }
+        
+        function updateScenarioChart(scenarios) {
+            if (scenarios.length === 0) return;
+            
+            const severityCount = {};
+            scenarios.forEach(scenario => {
+                severityCount[scenario.severity] = (severityCount[scenario.severity] || 0) + 1;
+            });
+            
+            const trace = {
+                labels: Object.keys(severityCount),
+                values: Object.keys(severityCount).map(key => severityCount[key]),
+                type: 'pie',
+                hole: 0.4,
+                marker: {
+                    colors: ['#f56565', '#ed8936', '#ecc94b', '#00a86b']
+                }
+            };
+            
+            const layout = {
+                title: 'Scenario Severity Distribution',
+                paper_bgcolor: 'rgba(0,0,0,0)',
+                font: { color: '#f8fafc' },
+                titlefont: { color: '#f8fafc' }
+            };
+            
+            Plotly.newPlot('scenarioChart', [trace], layout);
+        }
+        
+        // UI functions
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+            
+            // Update raw data preview if switching to raw data tab
+            if (tabName === 'rawDataTab') {
+                updateRawDataPreview();
+            }
+        }
+        
+        function generateQuickData(type) {
+            switch(type) {
+                case 'logs':
+                    document.getElementById('logCount').value = 10;
+                    document.getElementById('logSeverity').value = 'normal';
+                    generateLogs();
+                    break;
+                case 'metrics':
+                    document.getElementById('metricType').value = 'normal';
+                    document.getElementById('metricDuration').value = 24;
+                    generateMetrics();
+                    break;
+                case 'scenario':
+                    document.getElementById('scenarioType').value = 'random';
+                    document.getElementById('scenarioIntensity').value = 5;
+                    document.getElementById('intensityValue').textContent = '5';
+                    generateScenario();
+                    break;
+            }
+        }
+        
+        async function exportAllData() {
+            if (currentData.metrics.length === 0 && currentData.logs.length === 0 && currentData.scenarios.length === 0) {
+                showNotification('No data to export. Generate some data first.', 'error');
+                return;
+            }
+            
+            const exportBtn = document.getElementById('exportBtn');
+            const originalText = exportBtn.innerHTML;
+            exportBtn.innerHTML = '<div class="loading"></div> Exporting...';
+            exportBtn.disabled = true;
+            
+            try {
+                const allData = {
+                    metrics: currentData.metrics,
+                    logs: currentData.logs,
+                    scenarios: currentData.scenarios,
+                    export_timestamp: new Date().toISOString(),
+                    total_metrics: currentData.metrics.length,
+                    total_logs: currentData.logs.length,
+                    total_scenarios: currentData.scenarios.length
+                };
+                
+                const response = await fetch('/api/export?format=json', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(allData)
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showNotification('Data exported successfully!', 'success');
+                    // Trigger download
+                    window.open(`/api/download/${data.filepath.split('/').pop()}`);
+                } else {
+                    showNotification('Export failed: ' + data.error, 'error');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showNotification('Export failed. Check console for details.', 'error');
+            } finally {
+                exportBtn.innerHTML = originalText;
+                exportBtn.disabled = false;
+            }
+        }
+        
+        // API health check
+        async function testAPI() {
+            try {
+                const response = await fetch('/api/health');
+                const data = await response.json();
+                document.getElementById('apiStatus').textContent = '✅';
+                console.log('API Health:', data);
+                showNotification('API connected successfully!', 'success');
+            } catch (error) {
+                console.error('API Connection failed:', error);
+                document.getElementById('apiStatus').textContent = '❌';
+                showNotification('API connection failed! Check if the server is running.', 'error');
+            }
+        }
+        
+        // Initialize
+        window.onload = function() {
+            testAPI();
+            
+            // Initialize intensity display
+            const intensitySlider = document.getElementById('scenarioIntensity');
+            const intensityValue = document.getElementById('intensityValue');
+            intensitySlider.addEventListener('input', function() {
+                intensityValue.textContent = this.value;
+            });
+            
+            // Generate sample data on load
+            setTimeout(() => {
+                generateQuickData('metrics');
+            }, 1000);
+        };
+    </script>
+</body>
+</html>

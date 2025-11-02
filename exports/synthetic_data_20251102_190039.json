@@ -1,0 +1,300 @@
+{
+  "metrics": [
+    {
+      "host": "server-5.company.com",
+      "metric": "cpu_usage",
+      "timestamp": "2025-11-02T18:59:13.326989",
+      "unit": "percent",
+      "value": 27.43686098410442
+    },
+    {
+      "host": "server-5.company.com",
+      "metric": "cpu_usage",
+      "timestamp": "2025-11-02T17:59:13.326989",
+      "unit": "percent",
+      "value": 72.94792478935102
+    },
+    {
+      "host": "server-4.company.com",
+      "metric": "cpu_usage",
+      "timestamp": "2025-11-02T16:59:13.326989",
+      "unit": "percent",
+      "value": 15.207501161635575
+    },
+    {
+      "host": "server-3.company.com",
+      "metric": "cpu_usage",
+      "timestamp": "2025-11-02T15:59:13.326989",
+      "unit": "percent",
+      "value": 35.40111054881767
+    },
+    {
+      "host": "server-1.company.com",
+      "metric": "cpu_usage",
+      "timestamp": "2025-11-02T14:59:13.326989",
+      "unit": "percent",
+      "value": 88.20289451629347
+    },
+    {
+      "host": "server-1.company.com",
+      "metric": "cpu_usage",
+      "timestamp": "2025-11-02T13:59:13.326989",
+      "unit": "percent",
+      "value": 11.050060291314487
+    },
+    {
+      "host": "server-2.company.com",
+      "metric": "cpu_usage",
+      "timestamp": "2025-11-02T12:59:13.326989",
+      "unit": "percent",
+      "value": 76.50595088498598
+    },
+    {
+      "host": "server-1.company.com",
+      "metric": "cpu_usage",
+      "timestamp": "2025-11-02T11:59:13.326989",
+      "unit": "percent",
+      "value": 70.81964994452191
+    },
+    {
+      "host": "server-2.company.com",
+      "metric": "cpu_usage",
+      "timestamp": "2025-11-02T10:59:13.326989",
+      "unit": "percent",
+      "value": 16.624183142293482
+    },
+    {
+      "host": "server-2.company.com",
+      "metric": "cpu_usage",
+      "timestamp": "2025-11-02T09:59:13.326989",
+      "unit": "percent",
+      "value": 61.849581361514
+    },
+    {
+      "host": "server-2.company.com",
+      "metric": "cpu_usage",
+      "timestamp": "2025-11-02T08:59:13.326989",
+      "unit": "percent",
+      "value": 53.08379415052567
+    },
+    {
+      "host": "server-4.company.com",
+      "metric": "cpu_usage",
+      "timestamp": "2025-11-02T07:59:13.326989",
+      "unit": "percent",
+      "value": 60.21373543201196
+    },
+    {
+      "host": "server-2.company.com",
+      "metric": "cpu_usage",
+      "timestamp": "2025-11-02T06:59:13.326989",
+      "unit": "percent",
+      "value": 31.77062161757858
+    },
+    {
+      "host": "server-3.company.com",
+      "metric": "cpu_usage",
+      "timestamp": "2025-11-02T05:59:13.326989",
+      "unit": "percent",
+      "value": 25.40040537566142
+    },
+    {
+      "host": "server-1.company.com",
+      "metric": "cpu_usage",
+      "timestamp": "2025-11-02T04:59:13.326989",
+      "unit": "percent",
+      "value": 77.90987315713443
+    },
+    {
+      "host": "server-2.company.com",
+      "metric": "cpu_usage",
+      "timestamp": "2025-11-02T03:59:13.326989",
+      "unit": "percent",
+      "value": 65.78335982170151
+    },
+    {
+      "host": "server-2.company.com",
+      "metric": "cpu_usage",
+      "timestamp": "2025-11-02T02:59:13.326989",
+      "unit": "percent",
+      "value": 52.9463844101184
+    },
+    {
+      "host": "server-2.company.com",
+      "metric": "cpu_usage",
+      "timestamp": "2025-11-02T01:59:13.326989",
+      "unit": "percent",
+      "value": 56.42841693550638
+    },
+    {
+      "host": "server-4.company.com",
+      "metric": "cpu_usage",
+      "timestamp": "2025-11-02T00:59:13.326989",
+      "unit": "percent",
+      "value": 58.76134085224077
+    },
+    {
+      "host": "server-3.company.com",
+      "metric": "cpu_usage",
+      "timestamp": "2025-11-01T23:59:13.326989",
+      "unit": "percent",
+      "value": 26.416055109795504
+    },
+    {
+      "host": "server-2.company.com",
+      "metric": "cpu_usage",
+      "timestamp": "2025-11-01T22:59:13.326989",
+      "unit": "percent",
+      "value": 54.49655381215143
+    },
+    {
+      "host": "server-5.company.com",
+      "metric": "cpu_usage",
+      "timestamp": "2025-11-01T21:59:13.326989",
+      "unit": "percent",
+      "value": 69.71754613817679
+    },
+    {
+      "host": "server-2.company.com",
+      "metric": "cpu_usage",
+      "timestamp": "2025-11-01T20:59:13.326989",
+      "unit": "percent",
+      "value": 40.223289368996575
+    },
+    {
+      "host": "server-3.company.com",
+      "metric": "cpu_usage",
+      "timestamp": "2025-11-01T19:59:13.326989",
+      "unit": "percent",
+      "value": 17.820713678700805
+    }
+  ],
+  "logs": [
+    {
+      "host": "server-7.company.com",
+      "message": "Test log message 0 - This is a synthetic log entry",
+      "service": "service-4",
+      "severity": "WARN",
+      "timestamp": "2025-11-02T18:59:38.497394"
+    },
+    {
+      "host": "server-9.company.com",
+      "message": "Test log message 1 - This is a synthetic log entry",
+      "service": "service-1",
+      "severity": "ERROR",
+      "timestamp": "2025-11-02T18:59:38.497394"
+    },
+    {
+      "host": "server-5.company.com",
+      "message": "Test log message 2 - This is a synthetic log entry",
+      "service": "service-2",
+      "severity": "WARN",
+      "timestamp": "2025-11-02T18:59:38.497394"
+    },
+    {
+      "host": "server-2.company.com",
+      "message": "Test log message 3 - This is a synthetic log entry",
+      "service": "service-5",
+      "severity": "WARN",
+      "timestamp": "2025-11-02T18:59:38.497394"
+    },
+    {
+      "host": "server-9.company.com",
+      "message": "Test log message 4 - This is a synthetic log entry",
+      "service": "service-1",
+      "severity": "INFO",
+      "timestamp": "2025-11-02T18:59:38.497394"
+    },
+    {
+      "host": "server-6.company.com",
+      "message": "Test log message 5 - This is a synthetic log entry",
+      "service": "service-1",
+      "severity": "ERROR",
+      "timestamp": "2025-11-02T18:59:38.497394"
+    },
+    {
+      "host": "server-4.company.com",
+      "message": "Test log message 6 - This is a synthetic log entry",
+      "service": "service-2",
+      "severity": "ERROR",
+      "timestamp": "2025-11-02T18:59:38.497394"
+    },
+    {
+      "host": "server-8.company.com",
+      "message": "Test log message 7 - This is a synthetic log entry",
+      "service": "service-3",
+      "severity": "WARN",
+      "timestamp": "2025-11-02T18:59:38.497394"
+    },
+    {
+      "host": "server-4.company.com",
+      "message": "Test log message 8 - This is a synthetic log entry",
+      "service": "service-2",
+      "severity": "INFO",
+      "timestamp": "2025-11-02T18:59:38.497394"
+    },
+    {
+      "host": "server-10.company.com",
+      "message": "Test log message 9 - This is a synthetic log entry",
+      "service": "service-4",
+      "severity": "WARN",
+      "timestamp": "2025-11-02T18:59:38.497394"
+    }
+  ],
+  "scenarios": [
+    {
+      "affected_services": [
+        "auth-service",
+        "api-gateway"
+      ],
+      "description": "General system incident for testing purposes",
+      "estimated_impact": "High",
+      "events": [
+        {
+          "timestamp": "2025-11-02T18:59:56.068383",
+          "type": "metric"
+        },
+        {
+          "timestamp": "2025-11-02T18:59:56.068383",
+          "type": "log"
+        }
+      ],
+      "intensity": 2,
+      "name": "Random Incident",
+      "root_cause": "Unknown system issue",
+      "scenario_id": "SCN-60571",
+      "severity": "High",
+      "start_time": "2025-11-02T18:59:56.068383",
+      "type": "random"
+    },
+    {
+      "affected_services": [
+        "auth-service",
+        "api-gateway"
+      ],
+      "description": "General system incident for testing purposes",
+      "estimated_impact": "High",
+      "events": [
+        {
+          "timestamp": "2025-11-02T19:00:00.848589",
+          "type": "metric"
+        },
+        {
+          "timestamp": "2025-11-02T19:00:00.848589",
+          "type": "log"
+        }
+      ],
+      "intensity": 1,
+      "name": "Random Incident",
+      "root_cause": "Unknown system issue",
+      "scenario_id": "SCN-25457",
+      "severity": "High",
+      "start_time": "2025-11-02T19:00:00.848589",
+      "type": "random"
+    }
+  ],
+  "export_timestamp": "2025-11-02T13:30:39.263Z",
+  "total_metrics": 24,
+  "total_logs": 10,
+  "total_scenarios": 2
+}
